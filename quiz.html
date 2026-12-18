@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capitals & Flags Quiz</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;text-align:center}
+#q{font-size:1.6rem;margin:24px 0}.flag{font-size:5rem}button.opt{display:block;width:100%;margin:8px 0;padding:12px;font-size:1rem;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer}
+.ok{background:#d4f5dd!important}.bad{background:#fbd5d5!important}select{padding:6px}</style></head>
+<body>
+<h1>Capitals &amp; Flags Quiz</h1>
+<select id="mode"><option value="capital">Name the capital</option><option value="flag">Which country is this flag?</option></select>
+<select id="cont"><option value="">All continents</option></select>
+<div id="q"></div><div id="opts"></div><p id="score">Score 0 / 0</p>
+<p style="font-size:.85rem;color:#777">Daily world map challenge and more games: <a href="https://geographygames.io/?utm_source=github&utm_medium=demo">Geography Games</a></p>
+<script>
+let all=[],ok=0,n=0;
+const $=id=>document.getElementById(id), pick=a=>a[Math.floor(Math.random()*a.length)];
+fetch('countries.json').then(r=>r.json()).then(d=>{all=d;[...new Set(d.map(c=>c.continent))].sort().forEach(c=>$('cont').add(new Option(c,c)));next();});
+$('mode').onchange=$('cont').onchange=next;
+const m0=()=>$('mode').value;
+function next(){
+  const pool=all.filter(c=>(!$('cont').value||c.continent===$('cont').value)&&(m0()!=='capital'||c.capital)), a=pick(pool), m=$('mode').value;
+  const opts=[a]; while(opts.length<4){const x=pick(pool);if(!opts.includes(x))opts.push(x);} opts.sort(()=>Math.random()-.5);
+  $('q').innerHTML=m==='capital'?`What is the capital of <b>${a.name}</b>?`:`<div class="flag">${a.flag}</div>`;
+  $('opts').innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=m==='capital'?o.capital:o.name;
+    b.onclick=()=>{n++;if(o===a){ok++;b.classList.add('ok')}else{b.classList.add('bad');[...$('opts').children][opts.indexOf(a)].classList.add('ok')}
+      $('score').textContent=`Score ${ok} / ${n}`;setTimeout(next,900)};$('opts').appendChild(b)});
+}
+</script></body></html>
