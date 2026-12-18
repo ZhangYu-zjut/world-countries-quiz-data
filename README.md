@@ -44,3 +44,8 @@ capitals = {r["name"]: r["capital"] for r in csv.DictReader(open("countries.csv"
 ## License
 
 Data and code: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — public domain, no attribution needed.
+
+## About Geography Games
+
+[![Geography Games screenshot](assets/screenshot.png)](https://geographygames.io/?utm_source=github&utm_medium=screenshot)
+
